@@ -22,9 +22,37 @@
 >
 > Multi-agent system for security operations, code analysis, and Mantis defense integration
 
-<div align="center">
-  <img src="./static/studio_ui.png" alt="Graph view in LangGraph studio UI" width="75%" />
-</div>
+## 🏗️ Architecture
+
+```mermaid
+graph TD
+    A[User Input] --> B[LangGraph Orchestrator]
+    B --> C[Code Analysis Agent]
+    B --> D[Knowledge Agent]
+    B --> E[Mantis Defense Agent]
+    B --> F[Red Team Agent]
+    B --> G[Research Agent]
+
+    C --> H[MCP Tool Layer]
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+
+    H --> I[Mantis MCP Server]
+    H --> J[Memory MCP Server]
+    H --> K[Learning Loop MCP]
+
+    I --> L[Security Operations]
+    J --> L
+    K --> L
+
+    style B fill:#f9f,stroke:#333,stroke-width:4px
+    style H fill:#bbf,stroke:#333,stroke-width:2px
+    style L fill:#bfb,stroke:#333,stroke-width:2px
+```
+
+**Multi-Agent System** with LangGraph orchestration, MCP tool integration, and persistent state management.
 
 ## 🌟 Features
 
