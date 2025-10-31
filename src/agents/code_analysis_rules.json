@@ -1,0 +1,23 @@
+[
+  {
+    "name": "hardcoded-path",
+    "description": "Detects hardcoded absolute paths in the code.",
+    "severity": "medium",
+    "pattern": "(\"|')(?:\/|[a-zA-Z]:\\)[^\"']*(?:\\s|\w|\d|\/|\.)[^\"']*",
+    "message": "Hardcoded absolute path found. This could make the code less portable."
+  },
+  {
+    "name": "hardcoded-password",
+    "description": "Detects potential hardcoded passwords.",
+    "severity": "high",
+    "pattern": "(?i)password\s*=\s*(\"|').+(\"|')",
+    "message": "Potential hardcoded password found."
+  },
+  {
+    "name": "dangerous-code-execution",
+    "description": "Detects dangerous code execution functions like eval() and exec().",
+    "severity": "high",
+    "pattern": "eval\(|exec\(",
+    "message": "Dangerous code execution detected."
+  }
+]
